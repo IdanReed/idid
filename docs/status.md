@@ -2,7 +2,7 @@
 
 The orchestrator keeps this file up to date. It's the resume point after compaction or a crash.
 
-## Current milestone: M0–M4 done (tags m0–m4) · M5 done except the homeserver deploy, which is blocked on the user
+## Current milestone: M0–M5 done: Tandem is live at tandem.svc.idanreed.com
 
 | Track | Owner | Branch/worktree | State | Notes |
 |---|---|---|---|---|
@@ -62,17 +62,15 @@ The orchestrator keeps this file up to date. It's the resume point after compact
 - **Partner's Authentik username: skipped for now.** Deploy with `tandem-users` = idan only; add the partner by hand later (the runbook covers it).
 
 ## Blocked on user
-- **Homeserver deploy (M5 step 16) is waiting on the user.**
-  - The BBS branch `tandem` is ready and green at `~/local/projects/server/bbs-tandem`: commit 148e128 from forgejo/main, 21/21 lints, deploy-check 22/22, stack 3/3, authentik 26/26, gatus 6/6, caddy valid, image pinned.
-  - `nrs-vm`/`nrs-vps` build from the user's BBS working copy, which holds 10 unpushed commits. `nrs-vm` currently fails sops (SCAN_SFTP_HOST_KEY missing).
-  - Tandem needs `nrs-vm` (its data dir via stack-dirs.nix, and backup-prepare) and `nrs-vps` (the Authentik blueprint), so deploying it would also deploy the user's unpushed work. That's outside the approval.
-  - User's choice:
-    - (a) merge `tandem` into their main (merge-tree is clean; the merged tree passes 21/21 lints), run `sopsgen apply`, push, then `nrs-vm` + `nrs-vps`;
-    - (b) tell the orchestrator to do (a) once they've sorted their pending work;
-    - (c) defer.
 - iOS SDK: download Xcode_27.1.xip (free Apple ID), then `nix run .#ios-sdk-setup -- ~/Downloads/Xcode_27.1.xip`. Until then, iOS is compiled only through Swift-on-Linux tests.
 
 ## Log
+- 2026-12-14: **M5 step 16 done, with the user's approval to also ship their unpushed BBS work.**
+  - **Prepare:** cherry-picked the tandem commit onto the user's BBS main (12 unpushed commits; their uncommitted vscode.nix left alone). The user ran `sopsgen apply` (SCAN_SFTP_HOST_KEY only), committed as f51e472.
+  - **Verify on the combined tree:** 21/21 lints, deploy-check, both host closures build, stack tandem test, authentik blueprint test.
+  - **Switch:** nrs-vps first (Authentik tandem app live, headscale 0.29.8), then nrs-vm (docker restarted by the relock; all 104 containers healthy; /mnt/fast/tandem created), then `git push forgejo main` (14 commits). Komodo deployed tandem: healthy, server_id c0dff840….
+  - **Checks via Caddy over the tailnet:** healthz 200 `ok`; dashboard 302 → Authentik; API 401 without a token and with a forged X-Authentik-Username; 105 containers, none unhealthy.
+  - **Remaining (user):** add the partner to `tandem-users`; install the APK and sign in; Gatus/Glance/backup checks per docs/deploy.md §8; Xcode SDK for iOS.
 - 2026-12-02: M5 status:
   - **Done:** 13 (Forgejo idan/tandem + GitHub IdanReed/tandem public, both in sync); 14 (GHCR tandem-server:0.1.0, digest fce32e2a…); 15 (BBS branch `tandem` green in ~/local/projects/server/bbs-tandem); 17 (GitHub release android-v0.1.0: tandem-0.1.0.apk 44.7 MB, sha256 2283e026…, cert BA:74:8B:…:2E:78).
   - Final T5: 69/122 pairs matching. The new differences are expected: about and intro.s1 show the Tandem name (core-15); settings has the D3 row and the Account section (core-14).
