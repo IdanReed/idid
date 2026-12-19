@@ -16,7 +16,7 @@ pub const DEFAULT_MAX_BODY_BYTES: usize = 8 * 1024 * 1024;
 /// OIDC bearer-token validation.
 #[derive(Clone, Debug)]
 pub struct OidcConfig {
-    /// Exact `iss` value, e.g. `https://auth.idanreed.com/application/o/tandem/`.
+    /// Exact `iss` value, e.g. `https://auth.idanreed.com/application/o/idid/`.
     pub issuer: String,
     /// Client id that must appear in `aud`.
     pub audience: String,
@@ -181,9 +181,9 @@ mod tests {
     const MIN: &[(&str, &str)] = &[
         (
             "HABITS_OIDC_ISSUER",
-            "https://auth.example/application/o/tandem/",
+            "https://auth.example/application/o/idid/",
         ),
-        ("HABITS_OIDC_AUDIENCE", "tandem"),
+        ("HABITS_OIDC_AUDIENCE", "idid"),
     ];
 
     #[test]
@@ -207,7 +207,7 @@ mod tests {
             ("HABITS_LISTEN", "127.0.0.1:10310"),
             (
                 "HABITS_OIDC_JWKS_URL",
-                "https://auth.example/application/o/tandem/jwks/",
+                "https://auth.example/application/o/idid/jwks/",
             ),
             ("HABITS_TZ", "Asia/Jerusalem"),
             ("HABITS_FIRST_WEEKDAY", "Mon"),

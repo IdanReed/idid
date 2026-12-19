@@ -8,7 +8,7 @@
   ...
 }:
 let
-  version = "0.1.0";
+  version = "0.2.0";
 
   # The workspace sources the server links (the dashboard's compile-time
   # assets included), mirroring nix/rust.nix.
@@ -58,7 +58,7 @@ let
   # No shell, no curl: the healthcheck is the binary's own subcommand. TLS
   # roots (webpki) and the tz database are compiled in.
   server-image = pkgs.dockerTools.buildLayeredImage {
-    name = "ghcr.io/idanreed/tandem-server";
+    name = "ghcr.io/idanreed/idid-server";
     tag = version;
     # On PATH as /bin/habits-server, so compose healthchecks can name it
     # (`["CMD", "habits-server", "healthcheck"]`).
@@ -91,11 +91,11 @@ let
         Retries = 3;
       };
       Labels = {
-        "org.opencontainers.image.title" = "tandem-server";
+        "org.opencontainers.image.title" = "idid-server";
         "org.opencontainers.image.description" =
-          "Tandem, a Loop Habit Tracker clone: sync server and read-only dashboard";
+          "Idid, a Loop Habit Tracker clone: sync server and read-only dashboard";
         # Links the GHCR package to its repository.
-        "org.opencontainers.image.source" = "https://github.com/IdanReed/tandem";
+        "org.opencontainers.image.source" = "https://github.com/IdanReed/idid";
         "org.opencontainers.image.version" = version;
         "org.opencontainers.image.licenses" = "GPL-3.0-or-later";
       };
@@ -115,11 +115,11 @@ let
       }
       ''
         export HOME=$TMPDIR
-        issuer=http://127.0.0.1:18411/application/o/tandem/
+        issuer=http://127.0.0.1:18411/application/o/idid/
         dev-oidc serve --listen 127.0.0.1:18411 --key $TMPDIR/key.json &
         oidc=$!
         HABITS_DB=$TMPDIR/habits.db HABITS_LISTEN=127.0.0.1:18410 \
-          HABITS_OIDC_ISSUER=$issuer HABITS_OIDC_AUDIENCE=tandem habits-server &
+          HABITS_OIDC_ISSUER=$issuer HABITS_OIDC_AUDIENCE=idid habits-server &
         srv=$!
         for _ in $(seq 100); do
           habits-server healthcheck 127.0.0.1:18410 2>/dev/null && break
@@ -162,7 +162,7 @@ let
       }
       trap cleanup EXIT INT TERM
 
-      issuer="http://127.0.0.1:$oidc_port/application/o/tandem/"
+      issuer="http://127.0.0.1:$oidc_port/application/o/idid/"
       dev-oidc serve --listen "127.0.0.1:$oidc_port" --key "$dir/oidc-key.json" &
       for _ in $(seq 100); do
         curl -fsS "''${issuer}.well-known/openid-configuration" >/dev/null 2>&1 && break
@@ -170,7 +170,7 @@ let
       done
 
       HABITS_DB="$dir/habits.db" HABITS_LISTEN="127.0.0.1:$port" \
-        HABITS_OIDC_ISSUER="$issuer" HABITS_OIDC_AUDIENCE=tandem \
+        HABITS_OIDC_ISSUER="$issuer" HABITS_OIDC_AUDIENCE=idid \
         HABITS_TZ="''${HABITS_TZ:-UTC}" RUST_LOG="''${RUST_LOG:-info}" habits-server &
       for _ in $(seq 100); do
         habits-server healthcheck "127.0.0.1:$port" 2>/dev/null && break

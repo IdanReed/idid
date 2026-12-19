@@ -6,7 +6,7 @@
 name = "habits_ffi"
 # The lib target's name (underscored); also the .so / loadLibrary name.
 crate = "habits_ffi"
-version = "0.1.0"
+version = "0.2.0"
 license = "GPL-3.0-or-later"
 
 [targets.android]

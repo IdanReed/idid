@@ -252,7 +252,7 @@ fn about_has_upstreams_credits_and_attribution() {
     let mut shell = settings_shell();
     tap(&mut shell, SettingKey::About);
     let about = shell.view().about.unwrap();
-    assert_eq!(about.app_name, "Tandem");
+    assert_eq!(about.app_name, "Idid");
     assert_eq!(about.links_title, "Links");
     let links: Vec<_> = about
         .links
@@ -323,12 +323,12 @@ fn server_url_must_be_https_in_a_release_build() {
     tap(&mut shell, SettingKey::ServerUrl);
     assert_eq!(
         server_url_dialog(&shell),
-        ("https://tandem.svc.idanreed.com".to_owned(), None)
+        ("https://idid.svc.idanreed.com".to_owned(), None)
     );
     for refused in [
         " http://localhost:8080/ ",
-        "http://tandem.svc.idanreed.com",
-        "tandem.svc.idanreed.com",
+        "http://idid.svc.idanreed.com",
+        "idid.svc.idanreed.com",
         "ftp://habits.example",
         "https://",
     ] {
@@ -438,25 +438,25 @@ fn the_sign_in_server_is_a_debug_build_setting() {
             issuer, client_id, ..
         }) => {
             assert_eq!(issuer.text, crate::prefs::DEFAULT_AUTH_ISSUER);
-            assert_eq!(client_id.text, "tandem");
+            assert_eq!(client_id.text, "idid");
         }
         other => panic!("expected the sign-in server dialog, got {other:?}"),
     }
     shell.send(Event::Dialog(DialogEvent::AuthServerSaved {
-        issuer: " http://127.0.0.1:10411/application/o/tandem/ ".to_owned(),
-        client_id: "tandem-dev".to_owned(),
+        issuer: " http://127.0.0.1:10411/application/o/idid/ ".to_owned(),
+        client_id: "idid-dev".to_owned(),
     }));
     assert!(shell.view().dialog.is_none());
     assert_eq!(
         shell.store.prefs.get(keys::AUTH_ISSUER).unwrap(),
-        "http://127.0.0.1:10411/application/o/tandem/"
+        "http://127.0.0.1:10411/application/o/idid/"
     );
     // Signing in uses it.
     tap(&mut shell, SettingKey::SignIn);
     assert!(shell.auth_log.iter().any(|op| matches!(
         op,
         crate::effects::AuthOperation::SignIn { issuer, client_id, .. }
-            if issuer == "http://127.0.0.1:10411/application/o/tandem/" && client_id == "tandem-dev"
+            if issuer == "http://127.0.0.1:10411/application/o/idid/" && client_id == "idid-dev"
     )));
     // A blank field restores the default.
     tap(&mut shell, SettingKey::AuthServer);
@@ -468,10 +468,7 @@ fn the_sign_in_server_is_a_debug_build_setting() {
         shell.store.prefs.get(keys::AUTH_ISSUER).unwrap(),
         crate::prefs::DEFAULT_AUTH_ISSUER
     );
-    assert_eq!(
-        shell.store.prefs.get(keys::AUTH_CLIENT_ID).unwrap(),
-        "tandem"
-    );
+    assert_eq!(shell.store.prefs.get(keys::AUTH_CLIENT_ID).unwrap(), "idid");
 }
 
 #[test]

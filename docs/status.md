@@ -2,7 +2,7 @@
 
 The orchestrator keeps this file up to date. It's the resume point after compaction or a crash.
 
-## Current milestone: M0–M5 done: Tandem is live at tandem.svc.idanreed.com
+## Current milestone: M0–M5 done: Idid (renamed from Tandem 2026-12-19) is live at idid.svc.idanreed.com
 
 | Track | Owner | Branch/worktree | State | Notes |
 |---|---|---|---|---|
@@ -52,14 +52,14 @@ The orchestrator keeps this file up to date. It's the resume point after compact
   - 15: local BBS branch + stack tests;
   - 16: push the BBS branch to Forgejo main (Komodo deploy), run `nrs-vps` (blueprint) and `nrs-vm` if needed;
   - 17: publish the Android APK to GitHub releases.
-- **App name: Tandem** (2026-12-01). It gives:
-  - app id `com.idanreed.tandem`, redirect `com.idanreed.tandem:/oauth2redirect`;
-  - host `tandem.svc.idanreed.com` (port 10310);
-  - Authentik: app `tandem` (client id `tandem`), forward-auth app `tandem-dashboard`, group `tandem-users`;
-  - image `ghcr.io/idanreed/tandem-server`, GitHub repo `IdanReed/tandem`, Forgejo repo `tandem`.
-  - Crate names stay `habits-*` (internal).
+- **App name: Idid** (2026-12-19; it was Tandem from 2026-12-01). It gives:
+  - app id `com.idanreed.idid`, redirect `com.idanreed.idid:/oauth2redirect`;
+  - host `idid.svc.idanreed.com` (port 10310);
+  - Authentik: app `idid` (client id `idid`), forward-auth app `idid-dashboard`, group `idid-users`;
+  - image `ghcr.io/idanreed/idid-server`, GitHub repo `IdanReed/idid`, Forgejo repo `idid`.
+  - Crate names stay `habits-*` (internal). The release keystore keeps its alias `tandem`.
 - **Item 11, public backup folder (D3): yes**, to be built (core SettingKey + Platform folder pick + Android SAF tree URI).
-- **Partner's Authentik username: skipped for now.** Deploy with `tandem-users` = idan only; add the partner by hand later (the runbook covers it).
+- **Partner's Authentik username: skipped for now.** Deploy with `idid-users` = idan only; add the partner by hand later (the runbook covers it).
 
 ## Blocked on user
 - iOS SDK: download Xcode_27.1.xip (free Apple ID), then `nix run .#ios-sdk-setup -- ~/Downloads/Xcode_27.1.xip`. Until then, iOS is compiled only through Swift-on-Linux tests.

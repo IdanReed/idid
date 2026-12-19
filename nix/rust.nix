@@ -24,7 +24,7 @@ let
     inherit src;
     strictDeps = true;
     pname = "habits-workspace";
-    version = "0.1.0";
+    version = "0.2.0";
     nativeBuildInputs = [ pkgs.pkg-config ];
   };
   cargoArtifacts = craneLib.buildDepsOnly commonArgs;

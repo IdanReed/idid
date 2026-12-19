@@ -46,7 +46,7 @@ class BackupFolderTest {
     @get:Rule val compose = createEmptyComposeRule()
 
     private val device = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation())
-    private val name = "TandemBackupTest"
+    private val name = "IdidBackupTest"
     private val path = "/sdcard/Download/$name"
     private val documentId = "primary:Download/$name"
     private val authority = "com.android.externalstorage.documents"

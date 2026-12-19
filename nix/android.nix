@@ -173,8 +173,8 @@ let
 
   # The signed release APK: release .so's, assembleRelease (signed with the
   # key from ~/.config/habits-clone/release.properties or
-  # $TANDEM_RELEASE_PROPERTIES; app/build.gradle.kts), copied to
-  # shells/android/out/tandem-<versionName>.apk with a .sha256 beside it.
+  # $IDID_RELEASE_PROPERTIES; app/build.gradle.kts), copied to
+  # shells/android/out/idid-<versionName>.apk with a .sha256 beside it.
   androidRelease =
     mkScript "android-release"
       (
@@ -185,10 +185,10 @@ let
         ]
       )
       ''
-        props="''${TANDEM_RELEASE_PROPERTIES:-$HOME/.config/habits-clone/release.properties}"
+        props="''${IDID_RELEASE_PROPERTIES:-$HOME/.config/habits-clone/release.properties}"
         if [ ! -f "$props" ]; then
           echo "android-release: no release signing properties at $props" >&2
-          echo "  (set TANDEM_RELEASE_PROPERTIES, or see docs/android.md \"Releases\")" >&2
+          echo "  (set IDID_RELEASE_PROPERTIES, or see docs/android.md \"Releases\")" >&2
           exit 1
         fi
 
@@ -215,7 +215,7 @@ let
 
         out="$repo/shells/android/out"
         mkdir -p "$out"
-        dest="$out/tandem-$version.apk"
+        dest="$out/idid-$version.apk"
         cp "$apk" "$dest"
 
         echo "::: apksigner verify --print-certs"
@@ -228,14 +228,14 @@ let
           exit 1
         fi
 
-        (cd "$out" && sha256sum "tandem-$version.apk" >"tandem-$version.sha256")
+        (cd "$out" && sha256sum "idid-$version.apk" >"idid-$version.sha256")
         echo "::: $dest ($(stat -c %s "$dest") bytes)"
-        echo "::: sha256 $(cut -d' ' -f1 "$out/tandem-$version.sha256")"
+        echo "::: sha256 $(cut -d' ' -f1 "$out/idid-$version.sha256")"
       '';
 
   androidEmulator = mkScript "android-emulator" [ sdk pkgs.procps ] ''
     ${emulatorPrelude}
-    avd="tandem-api${lib.replaceStrings [ "." ] [ "_" ] pins.imageApi}"
+    avd="idid-api${lib.replaceStrings [ "." ] [ "_" ] pins.imageApi}"
     emulator_log="$cache/emulator-$port.log"
 
     # The launcher execs into qemu, which keeps these arguments.
@@ -374,7 +374,7 @@ let
 
         oidc_port="''${HABITS_E2E_OIDC_PORT:-10411}"
         server_port="''${HABITS_E2E_SERVER_PORT:-10410}"
-        issuer="http://127.0.0.1:$oidc_port/application/o/tandem/"
+        issuer="http://127.0.0.1:$oidc_port/application/o/idid/"
         backend="$(mktemp -d -t habits-e2e.XXXXXX)"
         started=0
         pids=()
@@ -408,7 +408,7 @@ let
           sleep 0.1
         done
         HABITS_DB="$backend/habits.db" HABITS_LISTEN="127.0.0.1:$server_port" \
-          HABITS_OIDC_ISSUER="$issuer" HABITS_OIDC_AUDIENCE=tandem \
+          HABITS_OIDC_ISSUER="$issuer" HABITS_OIDC_AUDIENCE=idid \
           habits-server 2>"$logs/server.log" &
         pids+=("$!")
         for _ in $(seq 100); do

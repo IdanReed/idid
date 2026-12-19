@@ -8,21 +8,21 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleDisplayName</key>
-	<string>Tandem</string>
+	<string>Idid</string>
 	<key>CFBundleShortVersionString</key>
-	<string>0.1.0</string>
+	<string>0.2.0</string>
 	<key>CFBundleVersion</key>
-	<string>1</string>
+	<string>2</string>
 	<!-- OIDC redirect (Auth Code + PKCE via ASWebAuthenticationSession):
-	     com.idanreed.tandem:/oauth2redirect -->
+	     com.idanreed.idid:/oauth2redirect -->
 	<key>CFBundleURLTypes</key>
 	<array>
 		<dict>
 			<key>CFBundleURLName</key>
-			<string>com.idanreed.tandem.oidc</string>
+			<string>com.idanreed.idid.oidc</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>com.idanreed.tandem</string>
+				<string>com.idanreed.idid</string>
 			</array>
 		</dict>
 	</array>
@@ -33,7 +33,7 @@
 	</array>
 	<key>BGTaskSchedulerPermittedIdentifiers</key>
 	<array>
-		<string>com.idanreed.tandem.sync</string>
+		<string>com.idanreed.idid.sync</string>
 	</array>
 	<!-- Local notifications need no usage-description key; permission is asked at
 	     runtime through UNUserNotificationCenter, when the first reminder is

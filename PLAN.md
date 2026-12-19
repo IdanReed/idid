@@ -32,7 +32,7 @@ A Loop Habit Tracker clone that matches upstream 1:1 in behaviour, for two peopl
 | iOS | SwiftUI, iOS 17+, **`ObservableObject` instead of `@Observable`** (xtool has macro issues, #197), WidgetKit, `UNUserNotificationCenter`, `ASWebAuthenticationSession`, `BGAppRefreshTask`. A **SwiftPM layout** so xtool builds it on Linux now and Xcode (via XcodeGen) can build it later. | See §7. |
 | Distribution | Android: a signed release APK on Forgejo/GitHub releases (Obtainium can track it). iOS: an **unsigned .ipa signed and installed by SideStore** with a free Apple ID. | No $99/yr account (see §7). |
 | License | **GPL-3.0-or-later.** | We port upstream algorithms, tests, fixtures and later strings, so the result is a derivative work. |
-| Name | **Tandem** (decided 2026-12-01). App ID **`com.idanreed.tandem`** (redirect `com.idanreed.tandem:/oauth2redirect`), host `tandem.svc.idanreed.com`, Authentik application `tandem`, image `ghcr.io/idanreed/tandem-server`. | Internal names stay `habits`: crates `habits-*`, the `habits-server` binary, `HABITS_*` variables, Kotlin packages. Renaming them is churn with no user-visible effect. |
+| Name | **Idid** (decided 2026-12-19; Tandem from 2026-12-01). App ID **`com.idanreed.idid`** (redirect `com.idanreed.idid:/oauth2redirect`), host `idid.svc.idanreed.com`, Authentik application `idid`, image `ghcr.io/idanreed/idid-server`. | Internal names stay `habits`: crates `habits-*`, the `habits-server` binary, `HABITS_*` variables, Kotlin packages. Renaming them is churn with no user-visible effect. |
 
 ## 2. Architecture
 
@@ -53,7 +53,7 @@ A Loop Habit Tracker clone that matches upstream 1:1 in behaviour, for two peopl
 └──────────┬─────────────────────────┬───────────────────────────┬─────────────────┘
            │ JNI (.so via cargo-ndk) │ C ABI (staticlib/xcfw)    │ crate dep
    shells/android                shells/ios                  server binary → OCI image
-   Compose · Glance · AppAuth    SwiftUI · WidgetKit         tandem.svc.idanreed.com
+   Compose · Glance · AppAuth    SwiftUI · WidgetKit         idid.svc.idanreed.com
            └────────── HTTPS over tailnet (Headscale) ───────────┘
 ```
 
@@ -361,12 +361,12 @@ Prepared autonomously; **each outward step needs your approval.**
   - `dockerTools`, version-tagged.
   - Pushed to GHCR by GitHub Actions, following the `ratio-manager` precedent. The Forgejo registry is the alternative.
 - **BBS changes, on a branch:**
-  - `stacks/tandem/compose.yaml`:
+  - `stacks/idid/compose.yaml`:
     - Bound to `127.0.0.1:10310` (next free in the Tracking block; re-check `docs/services.md`).
     - `user: 1000:1000`, healthcheck subcommand.
-    - Data in `/mnt/fast/tandem`.
+    - Data in `/mnt/fast/idid`.
   - Komodo `[[stack]]` entry.
-  - Caddy vhost `tandem.svc.idanreed.com`: forward-auth for the web, bearer for `/api/*`; satisfies the AS-5 lint.
+  - Caddy vhost `idid.svc.idanreed.com`: forward-auth for the web, bearer for `/api/*`; satisfies the AS-5 lint.
   - Authentik blueprint: public PKCE client, custom-scheme redirect, group-bound.
   - `secrets.sops.json` + `secrets.example.env`.
   - `sqlite_backup` line in `backup-prepare.sh`.
@@ -402,7 +402,7 @@ Prepared autonomously; **each outward step needs your approval.**
 
 ## 12. Defaults you can override in the goal prompt
 
-- ~~App name `habits` and ID `com.idanreed.habits`~~ → decided: **Tandem**, `com.idanreed.tandem` (2026-12-01).
+- ~~App name `habits` and ID `com.idanreed.habits`~~ → decided: **Idid**, `com.idanreed.idid` (2026-12-19; Tandem, `com.idanreed.tandem`, from 2026-12-01).
 - Port 10310.
 - GHCR rather than the Forgejo registry.
 - minSdk 28 / iOS 17.

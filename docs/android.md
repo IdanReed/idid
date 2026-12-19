@@ -93,7 +93,7 @@ Release builds allow HTTPS only. Debug builds allow cleartext to `127.0.0.1`, `1
 ```sh
 nix run .#android-build                 # .so + bindings + assembleDebug
 nix run .#android-release               # signed release APK → shells/android/out/ (see "Releases")
-nix run .#android-emulator              # boot AVD tandem-api37_0 on 5580 (-- stop); HABITS_EMULATOR_PORT=… for another
+nix run .#android-emulator              # boot AVD idid-api37_0 on 5580 (-- stop); HABITS_EMULATOR_PORT=… for another
 nix run .#android-test-e2e              # T3: dev-oidc + habits-server, connectedDebugAndroidTest, server check
 nix run .#android-screenshots           # verify goldens (or: record | compare)
 nix run .#verify                        # T2: flake check + verifyRoborazziDebug + assembleDebug (+ other tracks)
@@ -110,11 +110,11 @@ Emulator instances run `-read-only`, so several tracks can share the AVD on diff
 `nix run .#android-release` (in `nix/android.nix`) does the following:
 
 1. It builds the Rust `.so` for arm64-v8a and x86_64 with cargo's release profile (`boltffi pack android --release`), then runs `gradle assembleRelease`, signed with the release key. Extra arguments go to Gradle.
-2. It copies the APK to `shells/android/out/tandem-<versionName>.apk` (gitignored) and writes `tandem-<versionName>.sha256` beside it.
+2. It copies the APK to `shells/android/out/idid-<versionName>.apk` (gitignored) and writes `idid-<versionName>.sha256` beside it.
 3. It runs `apksigner verify --print-certs` and fails unless the signer is the release certificate below. It also fails if the APK is debuggable.
 4. It prints the file's size and SHA-256.
 
-`versionName` and `versionCode` live in `app/build.gradle.kts` (currently `0.1.0` and `1`). Bump both for every release, because Android refuses an update with a lower `versionCode`. Tag the release `v<versionName>`, so Obtainium's version check matches the installed app.
+`versionName` and `versionCode` live in `app/build.gradle.kts` (currently `0.2.0` and `2`). Bump both for every release, because Android refuses an update with a lower `versionCode`. Name the release `android-v<versionName>`, so Obtainium's version check matches the installed app (the bare `v<version>` tags publish the server image).
 
 The APK carries only arm64-v8a and x86_64 (`ndk.abiFilters`), the ABIs `libhabits_ffi.so` is built for. Without the filter, a dependency's 32-bit `.so` would let a 32-bit device install an app that can't load the core.
 
@@ -127,7 +127,7 @@ R8 is off (`isMinifyEnabled = false`), so v0.1.0 is about 45 MB, mostly unshrunk
 | Keystore | `~/.config/habits-clone/release.jks` (PKCS12, RSA 4096, alias `tandem`, `CN=Tandem, O=idanreed`, valid until 2056-12-01) |
 | Passwords | `~/.config/habits-clone/release.properties`, with `storeFile`, `storePassword`, `keyAlias` and `keyPassword` |
 | Permissions | The directory is mode 700 and both files are 600. Neither is in the repo. |
-| Another location | Set `TANDEM_RELEASE_PROPERTIES` to another properties file. A relative `storeFile` is resolved against the properties file's directory. |
+| Another location | Set `IDID_RELEASE_PROPERTIES` to another properties file. A relative `storeFile` is resolved against the properties file's directory. |
 
 Without the properties file or the keystore, packaging a release fails with `Release signing: …` (the `checkReleaseSigning` task). It never falls back to the debug key. Debug builds, release compiles, lint and unit tests don't need the file.
 
@@ -140,14 +140,14 @@ SHA-256: BA:74:8B:E9:05:92:07:0A:C3:FB:5E:2D:B2:3B:20:9A:0C:93:8D:C0:B4:5D:A7:65
 SHA-1:   7A:B9:BB:44:78:EE:42:1B:39:78:38:97:87:8D:10:F7:10:7F:96:9C
 ```
 
-To check an APK by hand, run `$ANDROID_HOME/build-tools/37.0.0/apksigner verify --print-certs tandem-<version>.apk` in `nix develop .#android`.
+To check an APK by hand, run `$ANDROID_HOME/build-tools/37.0.0/apksigner verify --print-certs idid-<version>.apk` in `nix develop .#android`.
 
 ### Distribution (Obtainium)
 
-The APK and its `.sha256` are attached to the GitHub release of the `v<version>` tag in `IdanReed/habits`. Publishing needs the user's approval (CLAUDE.md). On the phone, in Obtainium:
+The APK and its `.sha256` are attached to the GitHub release `android-v<version>` in `IdanReed/idid`. Publishing needs the user's approval (CLAUDE.md). On the phone, in Obtainium:
 
-1. Add an app with the source URL `https://github.com/IdanReed/habits`. The source type is GitHub, which uses releases.
-2. Under "Filter APKs by regular expression", enter `tandem-.*\.apk`.
+1. Add an app with the source URL `https://github.com/IdanReed/idid`. The source type is GitHub, which uses releases.
+2. Under "Filter APKs by regular expression", enter `idid-.*\.apk`.
 3. On the first install, compare the APK's signing certificate with the fingerprint above. You can use `apksigner` on the downloaded file, or an app such as AppVerifier. From then on, Android itself refuses any update signed by a different key.
 
 ## Tests
@@ -161,7 +161,7 @@ The APK and its `.sha256` are attached to the GitHub release of the `v<version>`
   - `PersistenceTest`: data survives recreation and a new core.
   - `ListFlowsTest`: both habit types; long press toggles and short press opens the popup, then the reverse with "toggle with short press"; number entry; edit and archive through the selection; drag reorder; sort, hide completed and search; a setting across a relaunch.
   - `ImportExportTest`: `.db` export written and shared; import of upstream's `fixtures/upstream/loop.db`, which Gradle copies into the test APK's assets.
-  - `BackupFolderTest`: Settings → "Select public backup folder" through the real DocumentsUI picker (UI Automator: "Use this folder", "Allow"; `PlatformEffects.testInitialFolder` opens it in `Download/TandemBackupTest`), then the persisted grant, the label, upstream's newest-five pruning and today's backup on a resume (seven old backups seeded through the shell with `touch -t`, their ages checked), and "Export full backup" landing in the folder. Coming back from the picker would start a second, unordered resume backup, so the test turns `HabitsApp.foregroundOnStart` (debug-only) off and sends the one resume itself, then waits for that backup to finish (today's file in the folder, its cache copy deleted).
+  - `BackupFolderTest`: Settings → "Select public backup folder" through the real DocumentsUI picker (UI Automator: "Use this folder", "Allow"; `PlatformEffects.testInitialFolder` opens it in `Download/IdidBackupTest`), then the persisted grant, the label, upstream's newest-five pruning and today's backup on a resume (seven old backups seeded through the shell with `touch -t`, their ages checked), and "Export full backup" landing in the folder. Coming back from the picker would start a second, unordered resume backup, so the test turns `HabitsApp.foregroundOnStart` (debug-only) off and sends the one resume itself, then waits for that backup to finish (today's file in the folder, its cache copy deleted).
   - `ReminderTest`: exact alarms at 8:00 for the next week, each held by AlarmManager; a fired alarm posts the notification; "Yes" marks the day and clears it; "Later" opens the snooze picker.
   - `SignInSyncTest`: Settings → server URL → sign-in server (dev-oidc's issuer) → Sign in. The browser leg runs in `TestBrowserActivity`, a test-APK browser in Java that GETs the authorize URL and forwards the redirect; dev-oidc's `login_hint` answers at once. The test then creates a habit and waits for the synced status, and the e2e script checks the server holds the habit for alice. It is skipped outside `android-test-e2e`, which passes `devOidcIssuer` and `syncServer`.
 

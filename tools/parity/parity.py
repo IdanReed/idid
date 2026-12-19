@@ -429,11 +429,11 @@ class Upstream:
 
 
 class Ours:
-    """com.idanreed.tandem debug build (shells/android, docs/android.md).
+    """com.idanreed.idid debug build (shells/android, docs/android.md).
 
     The app keeps its data and preferences in the Rust core's store, so
     everything goes through a debug-only hook, `.debug.ParityReceiver`
-    (not exported; adbd is root). The app id is Tandem's, its classes keep the
+    (not exported; adbd is root). The app id is Idid's, its classes keep the
     `com.idanreed.habits` package, so components are named in full:
 
     - load_dataset: the .db is copied into the app with run-as, then
@@ -453,8 +453,8 @@ class Ours:
     """
 
     name = "ours"
-    package = "com.idanreed.tandem"
-    receiver = "com.idanreed.tandem/com.idanreed.habits.debug.ParityReceiver"
+    package = "com.idanreed.idid"
+    receiver = "com.idanreed.idid/com.idanreed.habits.debug.ParityReceiver"
     THEMES = Upstream.THEMES
 
     def __init__(self, dev: Device, dataset: dict, spec: dict):

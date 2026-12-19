@@ -22,7 +22,7 @@ use crate::{DashboardData, DashboardUser};
 pub const STRIP_DAYS: i32 = 7;
 /// The app's name, in every page's `<title>`. The overview's heading stays
 /// "Habits", the list screen's title.
-pub const APP_NAME: &str = "Tandem";
+pub const APP_NAME: &str = "Idid";
 /// The calendar shows at least a year of weeks, the punchcard two years of
 /// months, enough to fill a desktop card as upstream fills its view.
 const HISTORY_MIN_WEEKS: usize = 53;

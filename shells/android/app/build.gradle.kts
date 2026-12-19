@@ -14,12 +14,12 @@ val upstreamLoopDb: File = repoRoot.resolve("fixtures/upstream/loop.db")
 
 // Release signing (docs/android.md "Releases"). The keystore and its
 // passwords live outside the repo, in a properties file with storeFile,
-// storePassword, keyAlias and keyPassword: $TANDEM_RELEASE_PROPERTIES, else
+// storePassword, keyAlias and keyPassword: $IDID_RELEASE_PROPERTIES, else
 // ~/.config/habits-clone/release.properties. Without it, packaging a release
 // fails (checkReleaseSigning); it never falls back to the debug key. Debug
 // builds don't need it.
 val releasePropertiesFile: File =
-    providers.environmentVariable("TANDEM_RELEASE_PROPERTIES").orNull?.takeIf { it.isNotBlank() }?.let(::File)
+    providers.environmentVariable("IDID_RELEASE_PROPERTIES").orNull?.takeIf { it.isNotBlank() }?.let(::File)
         ?: File(System.getProperty("user.home"), ".config/habits-clone/release.properties")
 val releaseSigningKeys = listOf("storeFile", "storePassword", "keyAlias", "keyPassword")
 val releaseSigning: Properties? =
@@ -35,7 +35,7 @@ val releaseSigningProblem: String? =
     when {
         releaseSigning == null ->
             "no release signing properties at $releasePropertiesFile " +
-                "(set TANDEM_RELEASE_PROPERTIES, or create it: docs/android.md \"Releases\")"
+                "(set IDID_RELEASE_PROPERTIES, or create it: docs/android.md \"Releases\")"
         releaseSigningKeys.any { releaseSigning.getProperty(it).isNullOrBlank() } ->
             "$releasePropertiesFile must set " +
                 releaseSigningKeys.filter { releaseSigning.getProperty(it).isNullOrBlank() }.joinToString()
@@ -45,7 +45,7 @@ val releaseSigningProblem: String? =
 
 android {
     // The Kotlin package (and R class) keep the working name; the installed
-    // app is applicationId's (PLAN §1: Tandem).
+    // app is applicationId's (PLAN §1: Idid).
     namespace = "com.idanreed.habits"
     // Compose 1.13 requires 37.1+; the Nix SDK carries platform android-37.2.
     compileSdk {
@@ -57,11 +57,11 @@ android {
     ndkVersion = "28.2.13676358"
 
     defaultConfig {
-        applicationId = "com.idanreed.tandem"
+        applicationId = "com.idanreed.idid"
         minSdk = 28
         targetSdk = 37
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.2.0"
         // The ABIs libhabits_ffi.so is built for (crates/ffi/boltffi.toml).
         // Without this a dependency's 32-bit .so's (androidx graphics-path)
         // would let a 32-bit device install an app that can't load the core.
@@ -71,7 +71,7 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         // AppAuth's redirect receiver (PLAN §1: custom-scheme redirect).
-        manifestPlaceholders["appAuthRedirectScheme"] = "com.idanreed.tandem"
+        manifestPlaceholders["appAuthRedirectScheme"] = "com.idanreed.idid"
     }
 
     signingConfigs {

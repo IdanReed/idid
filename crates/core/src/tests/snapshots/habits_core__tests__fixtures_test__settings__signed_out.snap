@@ -182,10 +182,10 @@ expression: json
         {
           "key": "ServerUrl",
           "title": "Sync server",
-          "summary": "https://tandem.svc.idanreed.com",
+          "summary": "https://idid.svc.idanreed.com",
           "kind": {
             "Choice": {
-              "value": "https://tandem.svc.idanreed.com"
+              "value": "https://idid.svc.idanreed.com"
             }
           },
           "enabled": true

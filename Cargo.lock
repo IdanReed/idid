@@ -1216,7 +1216,7 @@ dependencies = [
 
 [[package]]
 name = "habits-core"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "crux_core",
  "crux_http",
@@ -1232,7 +1232,7 @@ dependencies = [
 
 [[package]]
 name = "habits-dashboard"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "askama",
  "axum",
@@ -1248,7 +1248,7 @@ dependencies = [
 
 [[package]]
 name = "habits-dev-oidc"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "axum",
  "base64 0.23.1",
@@ -1267,7 +1267,7 @@ dependencies = [
 
 [[package]]
 name = "habits-domain"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "habits-domain",
  "serde",
@@ -1275,7 +1275,7 @@ dependencies = [
 
 [[package]]
 name = "habits-ffi"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "boltffi",
  "crux_core",
@@ -1297,7 +1297,7 @@ dependencies = [
 
 [[package]]
 name = "habits-io"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "habits-domain",
  "rusqlite",
@@ -1308,7 +1308,7 @@ dependencies = [
 
 [[package]]
 name = "habits-oracle"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "anyhow",
  "clap",
@@ -1322,7 +1322,7 @@ dependencies = [
 
 [[package]]
 name = "habits-parity-data"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "habits-domain",
  "habits-io",
@@ -1333,7 +1333,7 @@ dependencies = [
 
 [[package]]
 name = "habits-server"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "axum",
  "habits-dashboard",
@@ -1355,7 +1355,7 @@ dependencies = [
 
 [[package]]
 name = "habits-store"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "getrandom 0.4.3",
  "habits-domain",
@@ -1369,7 +1369,7 @@ dependencies = [
 
 [[package]]
 name = "habits-sync"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "habits-domain",
  "proptest",
@@ -1379,7 +1379,7 @@ dependencies = [
 
 [[package]]
 name = "habits-testkit"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "habits-dev-oidc",
  "habits-domain",

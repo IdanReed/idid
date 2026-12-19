@@ -16,9 +16,9 @@ fn spawn(extra: &[(&str, &str)], dir: &tempfile::TempDir) -> Child {
         .env("HABITS_LISTEN", "127.0.0.1:0")
         .env(
             "HABITS_OIDC_ISSUER",
-            "http://127.0.0.1:9/application/o/tandem/",
+            "http://127.0.0.1:9/application/o/idid/",
         )
-        .env("HABITS_OIDC_AUDIENCE", "tandem")
+        .env("HABITS_OIDC_AUDIENCE", "idid")
         .envs(extra.iter().copied())
         .stdin(Stdio::null())
         .stdout(Stdio::piped())
